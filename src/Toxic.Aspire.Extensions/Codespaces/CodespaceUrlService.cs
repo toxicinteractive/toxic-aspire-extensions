@@ -1,4 +1,3 @@
-using Aspire.Hosting.ApplicationModel;
 using Microsoft.Extensions.Options;
 
 namespace Toxic.Aspire.Extensions;
@@ -18,16 +17,14 @@ public class CodespaceUrlService
     /// <summary>
     /// Gets the URL to the resource in the currently running GitHub Codespace, or null if the application isn't running in one.
     /// </summary>
-    public string? GetCodespaceUrl(IResourceWithEndpoints resource, string endpointName = "https")
+    public string? GetCodespaceUrl(string url)
     {
         if (!_options.Value.IsCodespace)
         {
             return null;
         }
 
-        var endpoint = resource.GetEndpoint(endpointName);
-        var url = new Uri(endpoint.Url);
-
-        return $"{url.Scheme}://{_options.Value.CodespaceName}-{url.Port}.{_options.Value.PortForwardingDomain}{url.AbsolutePath}{url.Query}";
+        var uri = new Uri(url);
+        return $"{uri.Scheme}://redesigned-orbit-p746r5pqx4f6-{uri.Port}.app.github.dev{uri.AbsolutePath}{uri.Query}";
     }
 }
