@@ -17,15 +17,19 @@ Adds a `CodespaceUrlService` and `CodespaceOptions` to the service provider that
 ### ExecutionContext.IsRunningInCodespace
 Returns true if Aspire is running inside a GitHub Codespace.
 
+### IResourceBuilder.WithCodespaceUrls()
+Overrides a resource's URL:s to match the running Codespace URL.
+Also configures the Umbraco application URL:s if `WithUmbraco()` has been called on the resource.
+
 ### IResourceBuilder.WithNewRelicTelemetry()
 Redirects OTEL telemetry to a New Relic instance.
 
 ### IResourceBuilder.WithUmbraco()
 Tags a resource as an Umbraco application which has the following effects:
 
-* Rewrites the application and backoffice URL:s if Aspire is running inside a GitHub Codespace (requires calling `DistributedApplicationBuilder.WithCodespaces()`)
+* Rewrites the application and backoffice URL:s if Aspire is running inside a GitHub Codespace (requires calling `DistributedApplicationBuilder.WithCodespaces()` and `IResourceBuilder.WithCodespaceUrls()`).
 
-You can check if a resource has been tagged as an Umbraco application in your own extensions with `IsUmbraco()`.
+You can check if a resource has been tagged as an Umbraco application in your own extensions with `IsUmbraco`.
 
 ### AzureResourceInfrastructure.GetProvisionableResource<>()
 Shortcut for the ubiquitous
