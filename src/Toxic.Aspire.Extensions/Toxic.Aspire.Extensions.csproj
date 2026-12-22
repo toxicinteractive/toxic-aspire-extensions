@@ -24,6 +24,9 @@
   </ItemGroup>
 
   <ItemGroup>
+    <!-- YamlDotNet -->
+    <NuGetAuditSuppress Include="https://github.com/advisories/GHSA-r5w3-c3gf-w53h" />
+
     <PackageReference Include="Aspire.Hosting" Version="17.0.2" />
     <PackageReference Include="Aspire.Hosting.Azure" Version="17.0.2" />
     <PackageReference Include="Azure.Provisioning.AppConfiguration" Version="1.1.0" />
